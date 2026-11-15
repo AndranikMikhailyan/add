@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Подключение VPN</title>
+<style>
+  :root { --bg:#0b130d; --card:#121d14; --line:#24382a; --text:#eef4ee; --muted:#9db0a0; --accent:#b8dc4a; --accent-text:#10180a; --warn:#f2b8b0; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f4f7f2; --card:#ffffff; --line:#d9e2d6; --text:#142016; --muted:#5b6b5e; --accent:#4f7a12; --accent-text:#ffffff; --warn:#a3261a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+         background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 24px; }
+  h1 { margin:0 0 8px; font-size:24px; line-height:1.25; text-wrap:balance; }
+  p { margin:0 0 16px; color:var(--muted); }
+  .btn { display:block; width:100%; padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:transparent;
+         color:var(--text); font:inherit; font-weight:600; text-align:center; text-decoration:none; cursor:pointer; margin-top:10px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  ol { margin:20px 0 0; padding-left:20px; color:var(--muted); }
+  ol li { margin-bottom:6px; }
+  ol a { color:var(--text); }
+  #qr { margin:22px auto 0; text-align:center; }
+  #qr svg { width:180px; height:180px; background:#fff; padding:10px; border-radius:12px; }
+  #qr span { display:block; margin-top:8px; font-size:14px; color:var(--muted); }
+  #error { color:var(--warn); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div id="ok" hidden>
+    <h1>Подключение VPN</h1>
+    <p>Нажмите кнопку — откроется приложение INCY и добавит подписку.</p>
+    <a id="open" class="btn primary" href="#">Добавить в INCY</a>
+    <button id="copy" class="btn" type="button">Скопировать ссылку подписки</button>
+    <ol>
+      <li>Если кнопка не сработала — сначала установите INCY
+        (<a href="https://apps.apple.com/app/id6756943388" rel="noreferrer">iPhone, iPad, Mac</a>;
+        для других устройств — в магазине приложений по названию «INCY»).</li>
+      <li>Затем вернитесь на эту страницу и нажмите кнопку ещё раз.</li>
+    </ol>
+    <div id="qr" hidden><div id="qr-img"></div><span>Или наведите камеру телефона на этот код</span></div>
+  </div>
+  <div id="bad" hidden>
+    <h1>Ссылка неполная</h1>
+    <p id="error">В адресе этой страницы нет ссылки на подписку. Попросите отправить ссылку целиком, вместе с частью после знака #.</p>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+(function () {
+  // Адрес подписки приходит после # и на сервер не отправляется.
+  var raw = location.hash.slice(1);
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  var sub = null;
+  try {
+    var u = new URL(raw);
+    if (u.protocol === 'https:') sub = u.href;
+  } catch (e) {}
+
+  if (!sub) { document.getElementById('bad').hidden = false; return; }
+
+  var link = 'incy://add/' + sub;
+  document.getElementById('ok').hidden = false;
+  document.getElementById('open').href = link;
+
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var done = function () { copy.textContent = 'Скопировано'; setTimeout(function () { copy.textContent = 'Скопировать ссылку подписки'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(sub).then(done, function () { window.prompt('Скопируйте ссылку:', sub); });
+    } else {
+      window.prompt('Скопируйте ссылку:', sub);
+    }
+  });
+
+  window.addEventListener('load', function () {
+    // Код ведёт на эту же страницу: камера телефона открывает её надёжнее, чем ссылку приложения.
+    try {
+      if (window.qrcode && window.matchMedia('(min-width: 700px)').matches) {
+        var qr = qrcode(0, 'M');
+        qr.addData(location.href);
+        qr.make();
+        document.getElementById('qr-img').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        document.getElementById('qr').hidden = false;
+      }
+    } catch (e) {}
+    // Пробуем открыть приложение сразу; если браузер не дал — остаётся кнопка.
+    setTimeout(function () { location.href = link; }, 400);
+  });
+})();
+</script>
+</body>
+</html>
