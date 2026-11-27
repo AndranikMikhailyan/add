@@ -28,6 +28,9 @@
   #qr svg { width:180px; height:180px; background:#fff; padding:10px; border-radius:12px; }
   #qr span { display:block; margin-top:8px; font-size:14px; color:var(--muted); }
   #error { color:var(--warn); }
+  .hint { margin-top:18px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:15px; }
+  .hint strong { display:block; margin-bottom:4px; color:var(--text); }
+  .hint b { color:var(--text); font-weight:600; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -44,6 +47,12 @@
         для других устройств — в магазине приложений по названию «INCY»).</li>
       <li>Затем вернитесь на эту страницу и нажмите кнопку ещё раз.</li>
     </ol>
+    <div class="hint">
+      <strong>После добавления</strong>
+      Подписка появится во вкладке <b>«Сервера»</b>. Чтобы она была и на главном экране:
+      во вкладке «Сервера» у подписки нажмите <b>⋯</b> → <b>Настройки</b> → включите
+      <b>«Показывать на главной»</b> → <b>Сохранить</b>.
+    </div>
     <div id="qr" hidden><div id="qr-img"></div><span>Или наведите камеру телефона на этот код</span></div>
   </div>
   <div id="bad" hidden>
