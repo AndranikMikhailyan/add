@@ -57,15 +57,21 @@
   // Адрес подписки приходит после # и на сервер не отправляется.
   var raw = location.hash.slice(1);
   try { raw = decodeURIComponent(raw); } catch (e) {}
-  var sub = null;
-  try {
-    var u = new URL(raw);
-    if (u.protocol === 'https:') sub = u.href;
-  } catch (e) {}
+  var sub = null, link = null;
+  // Ссылка с именем подписки: #crypt1/<payload> (адрес внутри зашифрован, имя подставит INCY).
+  var m = /^(?:incy:\/\/)?(crypt1\/[A-Za-z0-9_-]+)$/.exec(raw);
+  if (m) {
+    link = 'incy://' + m[1];
+    sub = link;
+  } else {
+    try {
+      var u = new URL(raw);
+      if (u.protocol === 'https:') { sub = u.href; link = 'incy://add/' + sub; }
+    } catch (e) {}
+  }
 
-  if (!sub) { document.getElementById('bad').hidden = false; return; }
+  if (!link) { document.getElementById('bad').hidden = false; return; }
 
-  var link = 'incy://add/' + sub;
   document.getElementById('ok').hidden = false;
   document.getElementById('open').href = link;
 
