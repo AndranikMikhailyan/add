@@ -17,6 +17,7 @@
   main { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 24px; }
   h1 { margin:0 0 8px; font-size:24px; line-height:1.25; text-wrap:balance; }
   p { margin:0 0 16px; color:var(--muted); }
+  p b { color:var(--text); font-weight:600; }
   .btn { display:block; width:100%; padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:transparent;
          color:var(--text); font:inherit; font-weight:600; text-align:center; text-decoration:none; cursor:pointer; margin-top:10px; }
   .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
@@ -38,7 +39,7 @@
 <main>
   <div id="ok" hidden>
     <h1>Подключение VPN</h1>
-    <p>Нажмите кнопку — откроется приложение INCY и добавит подписку.</p>
+    <p>Сейчас откроется приложение INCY — нажмите в нём <b>«Импорт»</b>. Если INCY не открылся, нажмите кнопку ниже.</p>
     <a id="open" class="btn primary" href="#">Добавить в INCY</a>
     <button id="copy" class="btn" type="button">Скопировать ссылку подписки</button>
     <ol>
